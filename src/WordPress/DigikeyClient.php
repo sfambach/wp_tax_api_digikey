@@ -28,6 +28,7 @@ final class DigikeyClient
 
         if (! is_array($answer)) {
             [$id]     = $this->keys->pair() ?? throw DigikeyApiError::noKey();
+            Throttle::before();
             $response = wp_remote_post(DigikeySearch::BASE . DigikeySearch::KEYWORD, [
                 'timeout' => 15,
                 'headers' => DigikeySearch::headers($id, $this->token()),
@@ -53,6 +54,7 @@ final class DigikeyClient
             return $token;
         }
 
+        Throttle::before();
         $response        = wp_remote_post(DigikeySearch::BASE . DigikeySearch::TOKEN, [
             'timeout' => 15,
             'body'    => ['client_id' => $pair[0], 'client_secret' => $pair[1], 'grant_type' => 'client_credentials'],

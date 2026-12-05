@@ -154,6 +154,8 @@ final class Plugin
         return match ($e->reason) {
             'no_key'      => __('No DigiKey keys stored.', 'taxapidigikey'),
             'empty_query' => __('Nothing to search for.', 'taxapidigikey'),
+            /* translators: %s: the calls allowed per day */
+            'day_used'    => sprintf(__('The %s calls of today are used up; searches made before still show.', 'taxapidigikey'), $e->detail),
             /* translators: %s: DigiKey's message */
             'refused'     => sprintf(__('DigiKey refused: %s', 'taxapidigikey'), $e->detail),
             /* translators: %s: the transport error */
