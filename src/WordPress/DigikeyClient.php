@@ -2,9 +2,12 @@
 
 namespace TaxApiDigikey\WordPress;
 
+use Taxmod\Core\Http\CallLimit;
 use Taxmod\Core\Http\HttpRequest;
 use Taxmod\Core\Http\HttpResponse;
 use Taxmod\Core\Http\HttpTransport;
+use Taxmod\WordPress\Http\WpHttpTransport;
+use Taxmod\WordPress\Import\StoredSecrets;
 use TaxApiDigikey\Core\DigikeyApiError;
 use TaxApiDigikey\Core\DigikeySearch;
 
@@ -18,35 +21,41 @@ final class DigikeyClient
 
     private readonly HttpTransport $transport;
 
-    public function __construct(private readonly StoredKeys $keys = new StoredKeys(), ?HttpTransport $transport = null)
+    public function __construct(private readonly StoredSecrets $keys, ?HttpTransport $transport = null)
     {
-        $this->transport = $transport ?? Transport::make();
+        // D-1713: the supplier's limits on the modeller's port; no brake of the module's own.
+        $this->transport = $transport ?? WpHttpTransport::limited(
+            static fn (string $reason): \Throwable => DigikeyApiError::unreachable($reason),
+            CallLimit::perSecond('digikey', 2, 1000),
+            static fn (string $why, CallLimit $limit): \Throwable => $why === 'day' ? DigikeyApiError::dayUsed($limit->perDay) : DigikeyApiError::busy(),
+            timeout: 15,
+        );
     }
 
     /**
      * @return list<array<string, mixed>> offers, see {@see DigikeySearch::offers()}
      */
-    public function search(string $query, int $quantity): array
+    public function search(string $query): array
     {
         $body   = DigikeySearch::request($query);
         $cache  = 'taxdigikey_s_' . md5((string) wp_json_encode($body));
         $answer = get_transient($cache);
 
         if (! is_array($answer)) {
-            [$id]   = $this->keys->pair() ?? throw DigikeyApiError::noKey();
+            [$id]   = $this->keys->values() ?? throw DigikeyApiError::noKey();
             $answer = self::decoded($this->transport->send(new HttpRequest('POST', DigikeySearch::BASE . DigikeySearch::KEYWORD, DigikeySearch::headers($id, $this->token()), (string) wp_json_encode($body))));
-            $offers = DigikeySearch::offers($answer, max(1, $quantity));
+            $offers = DigikeySearch::offers($answer);
             set_transient($cache, $answer, self::CACHE);
 
             return $offers;
         }
 
-        return DigikeySearch::offers($answer, max(1, $quantity));
+        return DigikeySearch::offers($answer);
     }
 
     private function token(): string
     {
-        $pair  = $this->keys->pair() ?? throw DigikeyApiError::noKey();
+        $pair  = $this->keys->values() ?? throw DigikeyApiError::noKey();
         $cache = 'taxdigikey_t_' . md5($pair[0]);
         $token = get_transient($cache);
 

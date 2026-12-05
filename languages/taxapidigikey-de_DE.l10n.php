@@ -21,7 +21,7 @@ return [
         'No DigiKey keys stored.'                                                                                                                          => 'Keine DigiKey-Schlüssel gespeichert.',
         'Nothing found.'                                                                                                                                   => 'Nichts gefunden.',
         'Nothing to search for.'                                                                                                                           => 'Nichts zu suchen.',
-        'Price (1 pc)'                                                                                                                                     => 'Preis (1 Stk.)',
+        'Price breaks'                                                                                                                                     => 'Preisstaffel',
         'Search'                                                                                                                                           => 'Suchen',
         'Sign in at developer.digikey.com with the DigiKey account and create an organization and a production app with the API «Product Information V4».' => 'Auf developer.digikey.com mit dem DigiKey-Konto anmelden, eine Organisation und eine Production-App mit der API «Product Information V4» anlegen.',
         'Test search'                                                                                                                                      => 'Testsuche',
@@ -32,6 +32,5 @@ return [
         'stored — leave empty to keep it'                                                                                                                  => 'gespeichert — leer lassen, um ihn zu behalten',
         'The %s calls of today are used up; searches made before still show.' => 'Die %s Abfragen von heute sind aufgebraucht; frühere Suchen werden weiter angezeigt.',
         'Too many calls just now; the supplier is left alone for a minute.' => 'Gerade zu viele Abfragen; der Händler wird eine Minute in Ruhe gelassen.',
-        'The Taxonomy Modeller has no call limits yet (D-1713); update it first.' => 'Der Taxonomy Modeller hat noch keine Abfrage-Limits (D-1713); bitte zuerst aktualisieren.',
     ],
 ];

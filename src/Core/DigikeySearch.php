@@ -75,9 +75,9 @@ final class DigikeySearch
 
     /**
      * @param array<string, mixed> $answer the decoded JSON
-     * @return list<array{merchant: string, number: string, maker: string, maker_number: string, description: string, stock: int, price: string|null, currency: string, min: int, mult: int, url: string}>
+     * @return list<array{merchant: string, number: string, maker: string, maker_number: string, description: string, stock: int, breaks: list<array{0: int, 1: float|int|string}>, currency: string, min: int, mult: int, url: string}>
      */
-    public static function offers(array $answer, int $quantity, string $currency = 'EUR'): array
+    public static function offers(array $answer, string $currency = 'EUR'): array
     {
         if (! isset($answer['Products']) && ! isset($answer['ExactMatches']) && ($error = self::errorText($answer)) !== null) {
             throw DigikeyApiError::refused($error);
@@ -118,7 +118,7 @@ final class DigikeySearch
                     'maker_number' => trim((string) ($product['ManufacturerProductNumber'] ?? '')),
                     'description'  => trim((string) ($product['Description']['ProductDescription'] ?? '')) . ($package === '' ? '' : ' (' . $package . ')'),
                     'stock'        => (int) ($variation['QuantityAvailableforPackageType'] ?? $product['QuantityAvailable'] ?? 0),
-                    'price'        => PriceBreaks::pick($breaks, $quantity),
+                    'breaks'       => $breaks,
                     'currency'     => $breaks === [] ? '' : $currency,
                     'min'          => max(1, (int) ($variation['MinimumOrderQuantity'] ?? 1)),
                     'mult'         => 1,
