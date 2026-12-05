@@ -1,0 +1,35 @@
+<?php declare(strict_types=1);
+
+namespace TaxApiDigikey\Core;
+
+/**
+ * Why a DigiKey call gave no answer; the boundary words it (code plus detail, no user text in the core).
+ */
+final class DigikeyApiError extends \RuntimeException
+{
+    private function __construct(public readonly string $reason, public readonly string $detail)
+    {
+        parent::__construct($reason . ': ' . $detail);
+    }
+
+    public static function emptyQuery(): self
+    {
+        return new self('empty_query', '');
+    }
+
+    public static function noKey(): self
+    {
+        return new self('no_key', '');
+    }
+
+    /** DigiKey answered with an error, or the client was refused. */
+    public static function refused(string $message): self
+    {
+        return new self('refused', $message);
+    }
+
+    public static function unreachable(string $message): self
+    {
+        return new self('unreachable', $message);
+    }
+}
