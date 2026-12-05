@@ -2,13 +2,13 @@
 
 DigiKey connection for the [Taxonomy Modeller](https://github.com/sfambach/wp-taxonomy-modeler) (WordPress plugin).
 
-**Status 0.0.1 (needs the modeller 0.2.304 or later):**
+**Status 0.0.1 (needs the modeller with D-1713, the limited HTTP port):**
 
 - **Search API** (DigiKey Product Information API v4): with a client ID and client secret of a production app at developer.digikey.com (free, «Product Information V4»; 1000 calls a day) — tab «DigiKey», stored encrypted in the modeller's vault, or `TAXDIGIKEY_CLIENT_ID` / `TAXDIGIKEY_CLIENT_SECRET` in
   wp-config.php — the purchasing page «Einkauf» of [Taxmod Stock](https://github.com/sfambach/wp_tax_stock) shows
   DigiKey offers per position beside those of the other suppliers (filter `taxmod_supplier_offers`, D-1027 E6): number,
   maker and maker number, stock, minimum quantity and the price of the break the quantity reaches. Every package (cut tape, reel …) is an offer of its own, priced in euro for Germany. The access token is kept until it runs out.
-  A search is kept for an hour; every call keeps the limits (at most 2 calls a second and 1000 a day, `Throttle`). The tab has a test search.
+  A search is kept for an hour; every call goes through the modeller's limited HTTP port (D-1713: at most 2 calls a second and 1000 a day). The tab has a test search.
 - **Not yet:** cart and order history.
 
 Every shop connection is a module of its own (D-1006,

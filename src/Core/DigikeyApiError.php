@@ -17,10 +17,16 @@ final class DigikeyApiError extends \RuntimeException
         return new self('empty_query', '');
     }
 
-    /** The calls of the day are used up (CallBudget). */
+    /** The calls of the day are used up (D-1713). */
     public static function dayUsed(int $perDay): self
     {
         return new self('day_used', (string) $perDay);
+    }
+
+    /** The supplier answered «too many» (HTTP 429) a moment ago; it is left alone for a minute (D-1713). */
+    public static function busy(): self
+    {
+        return new self('busy', '');
     }
 
     public static function noKey(): self

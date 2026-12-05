@@ -62,6 +62,11 @@ final class Plugin
     {
         $offers = is_array($offers) ? $offers : [];
 
+        // D-1713: without the modeller's limited port no call goes out unbraked.
+        if (! Transport::available()) {
+            return $offers;
+        }
+
         if ((new StoredKeys())->pair() === null) {
             return $offers;
         }
@@ -104,6 +109,10 @@ final class Plugin
 
         if ($query === '' || $keys->pair() === null) {
             return $html;
+        }
+
+        if (! Transport::available()) {
+            return $html . '<div class="notice notice-warning inline"><p>' . esc_html__('The Taxonomy Modeller has no call limits yet (D-1713); update it first.', 'taxapidigikey') . '</p></div>';
         }
 
         try {
@@ -155,6 +164,7 @@ final class Plugin
             'no_key'      => __('No DigiKey keys stored.', 'taxapidigikey'),
             'empty_query' => __('Nothing to search for.', 'taxapidigikey'),
             /* translators: %s: the calls allowed per day */
+            'busy'        => __('Too many calls just now; the supplier is left alone for a minute.', 'taxapidigikey'),
             'day_used'    => sprintf(__('The %s calls of today are used up; searches made before still show.', 'taxapidigikey'), $e->detail),
             /* translators: %s: DigiKey's message */
             'refused'     => sprintf(__('DigiKey refused: %s', 'taxapidigikey'), $e->detail),
