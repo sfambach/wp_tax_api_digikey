@@ -99,7 +99,7 @@ final class Plugin
                 . '</td></tr></tbody></table>';
 
         $query = isset($_GET['taxapidigikey_test']) ? sanitize_text_field(wp_unslash((string) $_GET['taxapidigikey_test'])) : '';
-        $html .= '<h3>' . esc_html__('Test search', 'taxapidigikey') . '</h3><p>' . ListPage::field(InputKind::Line, '', $query, ['id' => 'taxapidigikey_test', 'placeholder' => 'BC547C']) . ' '
+        $html .= '<h3>' . esc_html__('Test search', 'taxapidigikey') . '</h3><p>' . ListPage::field(InputKind::Line, '', $query === '' ? 'BC547' : $query, ['id' => 'taxapidigikey_test', 'placeholder' => 'BC547C']) . ' '
             . ListPage::button(__('Search', 'taxapidigikey'), action: 'taxapidigikey-test') . '</p>';
         // D-1661: the button's act is the page again with the part number (assets/test-search.js), not the settings form.
         wp_enqueue_script('taxapidigikey-test-search', plugins_url('assets/test-search.js', dirname(__DIR__, 2) . '/wp-tax-api-digikey.php'), [], self::VERSION, true);
