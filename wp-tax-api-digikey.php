@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Taxmod DigiKey
  * Description:       DigiKey for the Taxonomy Modeller: searches parts over the DigiKey Product Information API for the purchasing page.
- * Version:           0.0.1
+ * Version:           0.0.2
  * Requires at least: 6.9
  * Requires PHP:      8.2
  * Author:            Stefan Fambach (SteFam), Claude (Anthropic AI)
