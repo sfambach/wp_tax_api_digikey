@@ -90,13 +90,11 @@ final class Plugin
         $placeholder = $keys->isStored() ? __('stored — leave empty to keep it', 'taxapidigikey') : '';
         $html       .= $keys->fromConstant()
             ? '<p>' . esc_html__('The keys come from TAXDIGIKEY_CLIENT_ID and TAXDIGIKEY_CLIENT_SECRET in wp-config.php.', 'taxapidigikey') . '</p>'
-            : '<table class="form-table" role="presentation"><tbody><tr><th scope="row"><label for="taxapidigikey_id">' . esc_html__('Client ID', 'taxapidigikey') . '</label></th><td>'
-                . ListPage::field(InputKind::Secret, 'taxapidigikey_id', '', ['id' => 'taxapidigikey_id', 'size' => 40, 'placeholder' => $placeholder]) . '</td></tr>'
-                . '<tr><th scope="row"><label for="taxapidigikey_secret">' . esc_html__('Client secret', 'taxapidigikey') . '</label></th><td>'
-                . ListPage::field(InputKind::Secret, 'taxapidigikey_secret', '', ['id' => 'taxapidigikey_secret', 'size' => 40, 'placeholder' => $placeholder])
-                . '<p class="description">' . esc_html__('From developer.digikey.com › My Apps: a production app with «Product Information V4». Both are stored encrypted.', 'taxapidigikey') . '</p>'
-                . ($keys->isStored() ? '<p><label>' . ListPage::field(InputKind::Flag, 'taxapidigikey_forget') . ' ' . esc_html__('Delete the stored keys', 'taxapidigikey') . '</label></p>' : '')
-                . '</td></tr></tbody></table>';
+            : ListPage::settings([
+                ['label' => __('Client ID', 'taxapidigikey'), 'control' => ListPage::field(InputKind::Secret, 'taxapidigikey_id', '', ['id' => 'taxapidigikey_id', 'size' => 40, 'placeholder' => $placeholder]), 'for' => 'taxapidigikey_id'],
+                ['label' => __('Client secret', 'taxapidigikey'), 'control' => ListPage::field(InputKind::Secret, 'taxapidigikey_secret', '', ['id' => 'taxapidigikey_secret', 'size' => 40, 'placeholder' => $placeholder]), 'for' => 'taxapidigikey_secret', 'hint' => __('From developer.digikey.com › My Apps: a production app with «Product Information V4». Both are stored encrypted.', 'taxapidigikey')],
+                ...($keys->isStored() ? [['label' => __('Delete the stored keys', 'taxapidigikey'), 'control' => ListPage::field(InputKind::Flag, 'taxapidigikey_forget')]] : []),
+            ]);
 
         $query = isset($_GET['taxapidigikey_test']) ? sanitize_text_field(wp_unslash((string) $_GET['taxapidigikey_test'])) : '';
         $html .= '<h3>' . esc_html__('Test search', 'taxapidigikey') . '</h3><p>' . ListPage::field(InputKind::Line, '', $query === '' ? 'BC547' : $query, ['id' => 'taxapidigikey_test', 'placeholder' => 'BC547C']) . ' '
@@ -122,7 +120,7 @@ final class Plugin
                 esc_html((string) $offer['stock']), esc_html(self::breaks($offer))];
         }
 
-        return $html . ListPage::grid([[__('DigiKey no.', 'taxapidigikey')], [__('Maker', 'taxapidigikey')], [__('Description', 'taxapidigikey')],
+        return $html . \Taxmod\WordPress\Admin\Table::plain([[__('DigiKey no.', 'taxapidigikey')], [__('Maker', 'taxapidigikey')], [__('Description', 'taxapidigikey')],
             [__('In stock', 'taxapidigikey')], [__('Price breaks', 'taxapidigikey')]], $rows, __('Nothing found.', 'taxapidigikey'));
     }
 
