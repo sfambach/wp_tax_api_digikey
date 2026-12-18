@@ -29,6 +29,12 @@ final class DigikeyApiError extends \RuntimeException
         return new self('busy', '');
     }
 
+    /** No account has granted the app access (3-legged OAuth), or the grant ran out. */
+    public static function notConnected(): self
+    {
+        return new self('not_connected', '');
+    }
+
     public static function noKey(): self
     {
         return new self('no_key', '');

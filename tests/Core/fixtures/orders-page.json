@@ -1,0 +1,65 @@
+{
+  "TotalOrders": 1,
+  "Orders": [
+    {
+      "OrderNumber": 942840471,
+      "CustomerId": 1234567,
+      "DateEntered": "2026-11-28T10:12:00Z",
+      "Currency": "EUR",
+      "PONumber": "EPROM-EMU",
+      "EntireOrderStatus": {"OrderStatus": "ProcessingPartialShipment", "ShortDescription": "Partially shipped"},
+      "SalesOrders": [
+        {
+          "SalesOrderId": 91234567,
+          "Status": {"SalesOrderStatus": "Shipped", "ShortDescription": "Shipped"},
+          "PurchaseOrder": "EPROM-EMU",
+          "TotalPrice": 23.4,
+          "DateEntered": "2026-11-28T10:12:00Z",
+          "OrderNumber": 942840471,
+          "ShipMethod": "UPS Express",
+          "Currency": "EUR",
+          "LineItems": [
+            {
+              "SalesOrderId": 91234567,
+              "DetailId": 1,
+              "TotalPrice": 1.9,
+              "DigiKeyProductNumber": "BC547CTACT-ND",
+              "ManufacturerProductNumber": "BC547CTA",
+              "Description": "TRANS NPN 45V 0.1A TO92-3",
+              "PackType": "Cut Tape",
+              "QuantityInitialRequested": 10,
+              "QuantityOrdered": 10,
+              "QuantityShipped": 10,
+              "UnitPrice": 0.19,
+              "ItemShipments": [
+                {"QuantityShipped": 10, "InvoiceId": 110404981, "ShippedDate": "2026-11-29T16:00:00Z", "TrackingNumber": "1Z999AA10123456784", "ExpectedDeliveryDate": "2026-12-02T00:00:00Z"}
+              ]
+            },
+            {
+              "SalesOrderId": 91234567,
+              "DetailId": 2,
+              "TotalPrice": 21.5,
+              "DigiKeyProductNumber": "SST39SF040-70-4C-PHE-ND",
+              "ManufacturerProductNumber": "SST39SF040-70-4C-PHE",
+              "Description": "IC FLASH 4MBIT PARALLEL 32PLCC",
+              "QuantityOrdered": 5,
+              "UnitPrice": 4.3,
+              "ItemShipments": [
+                {"QuantityShipped": 5, "InvoiceId": 110404981, "ShippedDate": "2026-11-29T16:00:00Z", "TrackingNumber": "1Z999AA10123456784", "ExpectedDeliveryDate": "2026-12-02T00:00:00Z"}
+              ]
+            }
+          ]
+        },
+        {
+          "SalesOrderId": 91234999,
+          "Status": {"SalesOrderStatus": "ProcessingAwaitingBackorders", "ShortDescription": "Awaiting backorder"},
+          "TotalPrice": 3.21,
+          "OrderNumber": 942840471,
+          "LineItems": [
+            {"DigiKeyProductNumber": "296-1589-5-ND", "ManufacturerProductNumber": "SN74HC00N", "Description": "IC GATE NAND 4CH 2-INP 14DIP", "QuantityOrdered": 3, "UnitPrice": 1.07, "ItemShipments": []}
+          ]
+        }
+      ]
+    }
+  ]
+}

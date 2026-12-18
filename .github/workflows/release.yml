@@ -30,6 +30,8 @@ jobs:
         run: |
           composer install --no-interaction --no-progress
           php vendor/phpunit/phpunit/phpunit
+          php scripts/dev/boundary-check.php
+          php scripts/dev/load-order-check.php
 
       - name: Install runtime autoloader
         run: |
