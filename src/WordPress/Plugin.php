@@ -27,7 +27,7 @@ use TaxApiDigikey\Core\DigikeyOrders;
  */
 final class Plugin
 {
-    public const VERSION = '0.0.4';
+    public const VERSION = '0.0.5';
     /**
      * The oldest modeller this release stands on (U3, W1-07): the gate asks it and the notice names it, so the two cannot
      * drift. A plain string — read before the modeller is loaded, it must name none of its classes (outage of 26.11.2026).
@@ -161,7 +161,7 @@ final class Plugin
         $grant = $connection->isConnected()
             ? ($ends > 0
                 /* translators: %s: date the grant ends */
-                ? sprintf(__('Granted until %s; it renews itself on every use.', 'taxapidigikey'), wp_date((string) get_option('date_format'), $ends))
+                ? sprintf(__('Granted until %s; it renews itself on every use.', 'taxapidigikey'), ListPage::date($ends))
                 : __('Granted.', 'taxapidigikey'))
             : __('No account has granted access yet: orders, lists and barcodes need it, the search does not.', 'taxapidigikey');
 
