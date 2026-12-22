@@ -161,7 +161,7 @@ final class Plugin
         $grant = $connection->isConnected()
             ? ($ends > 0
                 /* translators: %s: date the grant ends */
-                ? sprintf(__('Granted until %s; it renews itself on every use.', 'taxapidigikey'), wp_date((string) get_option('date_format'), $ends))
+                ? sprintf(__('Granted until %s; it renews itself on every use.', 'taxapidigikey'), ListPage::date($ends))
                 : __('Granted.', 'taxapidigikey'))
             : __('No account has granted access yet: orders, lists and barcodes need it, the search does not.', 'taxapidigikey');
 
