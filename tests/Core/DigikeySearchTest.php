@@ -31,6 +31,8 @@ final class DigikeySearchTest extends TestCase
 
         self::assertCount(2, $offers);
         self::assertSame(['DigiKey', 'BC547CTACT-ND', 'onsemi', 'BC547CTA', 12130, [[1, 0.19], [10, 0.124], [100, 0.0566]], 'EUR', 1], [$offers[0]['merchant'], $offers[0]['number'], $offers[0]['maker'], $offers[0]['maker_number'], $offers[0]['stock'], $offers[0]['breaks'], $offers[0]['currency'], $offers[0]['min']]);
+        // Lager 28.12.: the price comes without VAT, the comparison puts it on.
+        self::assertTrue($offers[0]['net']);
         self::assertStringContainsString('Cut Tape', $offers[0]['description']);
         // A quantity below the reel's only break gets that break's price; the minimum tells the rest.
         self::assertSame([[[2000, 0.0301]], 2000], [$offers[1]['breaks'], $offers[1]['min']]);

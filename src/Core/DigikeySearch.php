@@ -120,6 +120,8 @@ final class DigikeySearch
                     'stock'        => (int) ($variation['QuantityAvailableforPackageType'] ?? $product['QuantityAvailable'] ?? 0),
                     'breaks'       => $breaks,
                     'currency'     => $breaks === [] ? '' : $currency,
+                    // Lager 28.12. (cost price with tax): Product Information V4 quotes without VAT.
+                    'net'          => true,
                     'min'          => max(1, (int) ($variation['MinimumOrderQuantity'] ?? 1)),
                     'mult'         => 1,
                     'url'          => (string) ($product['ProductUrl'] ?? ''),
