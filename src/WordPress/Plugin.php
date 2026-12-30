@@ -92,13 +92,19 @@ final class Plugin
      */
     public static function asked(array $shops, string $merchant): bool
     {
-        $merchant = mb_strtolower(trim($merchant));
+        // Prüftor 30.12.: the firms are named «Digi-Key Electronics», «Farnell (element14)», «TME Germany» — the firm's first
+        // words, without spaces and signs, are the shop's name («Mousertronic» is not «Mouser»).
+        $merchant = (string) preg_replace('/[^a-z0-9]/', '', mb_strtolower($merchant));
 
         foreach ($shops as $shop) {
-            $shop = mb_strtolower(trim((string) $shop));
+            $joined = '';
 
-            if ($shop === $merchant || str_starts_with($shop, $merchant . ' ')) {
-                return true;
+            foreach (preg_split('/[^a-z0-9]+/', mb_strtolower((string) $shop), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $word) {
+                $joined .= $word;
+
+                if ($merchant !== '' && $joined === $merchant) {
+                    return true;
+                }
             }
         }
 
